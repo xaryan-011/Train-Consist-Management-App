@@ -401,3 +401,63 @@ public class TrainConsistManagementApp {
         System.out.println("\nSystem continues execution...");
     }
 }
+class CargoSafetyException extends RuntimeException {
+    public CargoSafetyException(String message) {
+        super(message);
+    }
+}
+
+class GoodsBogie {
+    String type;
+    String cargo;
+
+    public GoodsBogie(String type) {
+        this.type = type;
+    }
+
+    public void assignCargo(String cargo) {
+        try {
+            // Safety rule: Rectangular bogie cannot carry Petroleum
+            if (this.type.equals("Rectangular") && cargo.equals("Petroleum")) {
+                throw new CargoSafetyException(
+                        "Unsafe Assignment: Rectangular bogies cannot carry Petroleum"
+                );
+            }
+
+            this.cargo = cargo;
+            System.out.println("Cargo assigned successfully: " + type + " -> " + cargo);
+
+        } catch (CargoSafetyException e) {
+            System.out.println("Exception: " + e.getMessage());
+            System.out.println("Cargo assignment failed for " + type);
+
+        } finally {
+            System.out.println("Finalizing assignment process for " + type);
+        }
+    }
+}
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        GoodsBogie b1 = new GoodsBogie("Cylindrical");
+        GoodsBogie b2 = new GoodsBogie("Rectangular");
+        GoodsBogie b3 = new GoodsBogie("Box");
+
+        // Safe assignment
+        b1.assignCargo("Petroleum");
+
+        System.out.println();
+
+        // Unsafe assignment (will trigger exception)
+        b2.assignCargo("Petroleum");
+
+        System.out.println();
+
+        // Safe assignment
+        b3.assignCargo("Coal");
+
+        System.out.println("\nSystem continues execution safely...");
+    }
+}
