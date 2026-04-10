@@ -505,4 +505,28 @@ public class TrainConsistManagementApp {
         }
         System.out.println();
     }
+}import java.util.Arrays;
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Array of bogie type names (unsorted)
+        String[] bogieNames = {
+                "Sleeper",
+                "AC Chair",
+                "First Class",
+                "General",
+                "Luxury"
+        };
+
+        System.out.println("Before Sorting:");
+        System.out.println(Arrays.toString(bogieNames));
+
+        // Built-in sorting (no manual logic)
+        Arrays.sort(bogieNames);
+
+        System.out.println("\nAfter Sorting (Alphabetical Order):");
+        System.out.println(Arrays.toString(bogieNames));
+    }
 }
