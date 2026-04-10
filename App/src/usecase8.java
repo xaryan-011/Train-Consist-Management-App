@@ -192,4 +192,53 @@ public class TrainConsistManagementApp {
         System.out.println("\nTotal Seating Capacity of Train:");
         System.out.println(totalCapacity);
     }
+}import java.util.regex.Pattern;
+import java.util.regex.Matcher;
+import java.util.Scanner;
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Regex patterns
+        String trainIdRegex = "TRN-\\d{4}";
+        String cargoCodeRegex = "PET-[A-Z]{2}";
+
+        Pattern trainPattern = Pattern.compile(trainIdRegex);
+        Pattern cargoPattern = Pattern.compile(cargoCodeRegex);
+
+        // User input
+        System.out.print("Enter Train ID: ");
+        String trainId = sc.nextLine();
+
+        System.out.print("Enter Cargo Code: ");
+        String cargoCode = sc.nextLine();
+
+        // Validate Train ID
+        Matcher trainMatcher = trainPattern.matcher(trainId);
+        boolean isTrainValid = trainMatcher.matches();
+
+        // Validate Cargo Code
+        Matcher cargoMatcher = cargoPattern.matcher(cargoCode);
+        boolean isCargoValid = cargoMatcher.matches();
+
+        // Output results
+        System.out.println("\nValidation Results:");
+
+        if (isTrainValid) {
+            System.out.println("Train ID is VALID: " + trainId);
+        } else {
+            System.out.println("Train ID is INVALID: " + trainId);
+        }
+
+        if (isCargoValid) {
+            System.out.println("Cargo Code is VALID: " + cargoCode);
+        } else {
+            System.out.println("Cargo Code is INVALID: " + cargoCode);
+        }
+
+        sc.close();
+    }
 }
