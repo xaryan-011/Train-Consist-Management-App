@@ -241,4 +241,50 @@ public class TrainConsistManagementApp {
 
         sc.close();
     }
+}import java.util.ArrayList;
+import java.util.List;
+
+class GoodsBogie {
+    String type;   // Cylindrical, Rectangular, etc.
+    String cargo;
+
+    public GoodsBogie(String type, String cargo) {
+        this.type = type;
+        this.cargo = cargo;
+    }
+
+    @Override
+    public String toString() {
+        return type + " Bogie -> " + cargo;
+    }
+}
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Create list of goods bogies
+        List<GoodsBogie> goodsBogies = new ArrayList<>();
+
+        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        goodsBogies.add(new GoodsBogie("Cylindrical", "Petroleum"));
+        goodsBogies.add(new GoodsBogie("Rectangular", "Coal"));
+        goodsBogies.add(new GoodsBogie("Box", "Grain"));
+
+        System.out.println("Goods Bogies:");
+        goodsBogies.forEach(System.out::println);
+
+        // Safety compliance check using allMatch()
+        boolean isSafe = goodsBogies.stream()
+                .allMatch(b ->
+                        !b.type.equals("Cylindrical") || b.cargo.equals("Petroleum")
+                );
+
+        System.out.println("\nSafety Compliance Result:");
+        if (isSafe) {
+            System.out.println("Train is SAFE for transport.");
+        } else {
+            System.out.println("Train is NOT SAFE for transport!");
+        }
+    }
 }
