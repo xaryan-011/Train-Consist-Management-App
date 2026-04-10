@@ -46,3 +46,108 @@ public class TrainConsistManagementApp {
         bogies.forEach(System.out::println);
     }
 }
+import java.util.*;
+        import java.util.stream.Collectors;
+
+class Bogie {
+    String name;
+    int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    @Override
+    public String toString() {
+        return name + " -> " + capacity + " seats";
+    }
+}
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Reuse list of Bogie objects
+        List<Bogie> bogies = new ArrayList<>();
+
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 48));
+        bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("Sleeper", 64));
+        bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("First Class", 30));
+
+        System.out.println("Original Bogie List:");
+        bogies.forEach(System.out::println);
+
+        // Grouping bogies by type (name)
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.name));
+
+        System.out.println("\nGrouped Bogies by Type:");
+
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println("\n" + entry.getKey() + ":");
+            for (Bogie b : entry.getValue()) {
+                System.out.println("  " + b);
+            }
+        }
+
+        // Verify original list is unchanged
+        System.out.println("\nOriginal List After Grouping (Unchanged):");
+        bogies.forEach(System.out::println);
+    }
+}import java.util.*;
+        import java.util.stream.Collectors;
+
+class Bogie {
+    String name;
+    int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    @Override
+    public String toString() {
+        return name + " -> " + capacity + " seats";
+    }
+}
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Reuse list of Bogie objects
+        List<Bogie> bogies = new ArrayList<>();
+
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 48));
+        bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("Sleeper", 64));
+        bogies.add(new Bogie("AC Chair", 56));
+        bogies.add(new Bogie("First Class", 30));
+
+        System.out.println("Original Bogie List:");
+        bogies.forEach(System.out::println);
+
+        // Grouping bogies by type (name)
+        Map<String, List<Bogie>> groupedBogies = bogies.stream()
+                .collect(Collectors.groupingBy(b -> b.name));
+
+        System.out.println("\nGrouped Bogies by Type:");
+
+        for (Map.Entry<String, List<Bogie>> entry : groupedBogies.entrySet()) {
+            System.out.println("\n" + entry.getKey() + ":");
+            for (Bogie b : entry.getValue()) {
+                System.out.println("  " + b);
+            }
+        }
+
+        // Verify original list is unchanged
+        System.out.println("\nOriginal List After Grouping (Unchanged):");
+        bogies.forEach(System.out::println);
+    }
+}
