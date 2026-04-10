@@ -170,5 +170,27 @@ public class TrainConsistManagementApp {
         System.out.println("\nFinal Train Consist:");
         System.out.println(trainConsist);
     }
+}import java.util.LinkedHashSet;
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Create LinkedHashSet for train formation (unique + insertion order preserved)
+        LinkedHashSet<String> trainFormation = new LinkedHashSet<>();
+
+        // Attach bogies
+        trainFormation.add("Engine");
+        trainFormation.add("Sleeper");
+        trainFormation.add("Cargo");
+        trainFormation.add("Guard");
+
+        // Attempt to add a duplicate bogie
+        trainFormation.add("Sleeper"); // duplicate ignored automatically
+
+        // Display final formation
+        System.out.println("Final Train Formation (Insertion Order Preserved, No Duplicates):");
+        System.out.println(trainFormation);
+    }
 }
 
