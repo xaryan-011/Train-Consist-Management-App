@@ -132,5 +132,43 @@ public class TrainConsistManagementApp {
         System.out.println("Unique Bogie IDs in Train Consist:");
         System.out.println(bogieIds);
     }
+}import java.util.LinkedList;
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Create LinkedList for train consist (maintains order)
+        LinkedList<String> trainConsist = new LinkedList<>();
+
+        // Add bogies in sequence
+        trainConsist.add("Engine");
+        trainConsist.add("Sleeper");
+        trainConsist.add("AC");
+        trainConsist.add("Cargo");
+        trainConsist.add("Guard");
+
+        System.out.println("Initial Train Consist:");
+        System.out.println(trainConsist);
+
+        // Insert Pantry Car at position 2 (index starts from 0)
+        trainConsist.add(2, "Pantry Car");
+
+        System.out.println("\nAfter adding Pantry Car at position 2:");
+        System.out.println(trainConsist);
+
+        // Remove first bogie (Engine removed as per requirement)
+        trainConsist.removeFirst();
+
+        // Remove last bogie (Guard removed as per requirement)
+        trainConsist.removeLast();
+
+        System.out.println("\nAfter removing first and last bogie:");
+        System.out.println(trainConsist);
+
+        // Final ordered train consist
+        System.out.println("\nFinal Train Consist:");
+        System.out.println(trainConsist);
+    }
 }
 
