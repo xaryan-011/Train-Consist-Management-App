@@ -150,4 +150,46 @@ public class TrainConsistManagementApp {
         System.out.println("\nOriginal List After Grouping (Unchanged):");
         bogies.forEach(System.out::println);
     }
+}import java.util.ArrayList;
+import java.util.List;
+
+class Bogie {
+    String name;
+    int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    @Override
+    public String toString() {
+        return name + " -> " + capacity + " seats";
+    }
+}
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Reuse list of Bogie objects
+        List<Bogie> bogies = new ArrayList<>();
+
+        bogies.add(new Bogie("Sleeper", 72));
+        bogies.add(new Bogie("AC Chair", 48));
+        bogies.add(new Bogie("First Class", 24));
+        bogies.add(new Bogie("AC Sleeper", 64));
+        bogies.add(new Bogie("General", 60));
+
+        System.out.println("Bogie List:");
+        bogies.forEach(System.out::println);
+
+        // Stream reduce to calculate total seating capacity
+        int totalCapacity = bogies.stream()
+                .map(b -> b.capacity)
+                .reduce(0, Integer::sum);
+
+        System.out.println("\nTotal Seating Capacity of Train:");
+        System.out.println(totalCapacity);
+    }
 }
