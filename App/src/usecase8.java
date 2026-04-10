@@ -666,4 +666,83 @@ public class BogieSearchTest {
         assertTrue("Should sort data and then find BG205",
                 railwaySystem.searchBogieById(bogies, "BG205"));
     }
+}import java.util.Arrays;
+
+public class RailwaySystem {
+
+    /**
+     * Searches for a Bogie ID with state validation.
+     * * @param bogieIds Array of IDs to search
+     * @param searchKey The ID we are looking for
+     * @return true if found
+     * @throws IllegalStateException if the bogie collection is empty
+     */
+    public boolean searchWithValidation(String[] bogieIds, String searchKey) {
+        // UC20: Defensive Programming - State Validation
+        if (bogieIds == null || bogieIds.length == 0) {
+            throw new IllegalStateException("Search failed: No bogies are currently attached to the train.");
+        }
+
+        // UC19: Logic - Sort and Search
+        Arrays.sort(bogieIds);
+        int low = 0;
+        int high = bogieIds.length - 1;
+
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int comparison = searchKey.compareTo(bogieIds[mid]);
+
+            if (comparison == 0) {
+                return true;
+            } else if (comparison > 0) {
+                low = mid + 1;
+            } else {
+                high = mid - 1;
+            }
+        }
+
+        return false;
+    }
+}import static org.junit.Assert.*;
+        import org.junit.Test;
+
+public class SearchValidationTest {
+
+    private final RailwaySystem railwaySystem = new RailwaySystem();
+
+    @Test(expected = IllegalStateException.class)
+    public void testSearch_ThrowsExceptionWhenEmpty() {
+        String[] emptyBogies = {};
+        // This should trigger the fail-fast exception
+        railwaySystem.searchWithValidation(emptyBogies, "BG101");
+    }
+
+    @Test
+    public void testSearch_AllowsSearchWhenDataExists() {
+        String[] bogies = {"BG101", "BG205"};
+        // Should execute without throwing an exception
+        try {
+            railwaySystem.searchWithValidation(bogies, "BG101");
+        } catch (IllegalStateException e) {
+            fail("Should not have thrown IllegalStateException when data exists.");
+        }
+    }
+
+    @Test
+    public void testSearch_BogieFoundAfterValidation() {
+        String[] bogies = {"BG101", "BG205", "BG309"};
+        assertTrue(railwaySystem.searchWithValidation(bogies, "BG205"));
+    }
+
+    @Test
+    public void testSearch_BogieNotFoundAfterValidation() {
+        String[] bogies = {"BG101", "BG205", "BG309"};
+        assertFalse(railwaySystem.searchWithValidation(bogies, "BG999"));
+    }
+
+    @Test
+    public void testSearch_SingleElementValidCase() {
+        String[] bogies = {"BG101"};
+        assertTrue(railwaySystem.searchWithValidation(bogies, "BG101"));
+    }
 }
