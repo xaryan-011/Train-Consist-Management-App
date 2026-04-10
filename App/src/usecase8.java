@@ -529,4 +529,44 @@ public class TrainConsistManagementApp {
         System.out.println("\nAfter Sorting (Alphabetical Order):");
         System.out.println(Arrays.toString(bogieNames));
     }
+}public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Array of bogie IDs (unsorted)
+        String[] bogieIds = {
+                "BG101",
+                "BG205",
+                "BG309",
+                "BG412",
+                "BG550"
+        };
+
+        // Search key (you can change this value to test)
+        String searchKey = "BG309";
+
+        System.out.println("Bogie IDs in Train:");
+        for (String id : bogieIds) {
+            System.out.print(id + " ");
+        }
+
+        System.out.println("\n\nSearching for: " + searchKey);
+
+        boolean found = false;
+
+        // Linear Search
+        for (String id : bogieIds) {
+            if (id.equals(searchKey)) {
+                found = true;
+                break; // early termination
+            }
+        }
+
+        // Output result
+        if (found) {
+            System.out.println("Result: Bogie ID FOUND in the train consist.");
+        } else {
+            System.out.println("Result: Bogie ID NOT FOUND in the train consist.");
+        }
+    }
 }
