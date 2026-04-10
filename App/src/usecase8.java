@@ -569,4 +569,101 @@ public class TrainConsistManagementApp {
             System.out.println("Result: Bogie ID NOT FOUND in the train consist.");
         }
     }
+}import java.util.Arrays;
+
+public class RailwaySystem {
+
+    /**
+     * Searches for a Bogie ID using the Binary Search Algorithm.
+     * Precondition: The array must be sorted.
+     * * @param bogieIds Array of IDs to search through
+     * @param searchKey The ID we are looking for
+     * @return true if found, false otherwise
+     */
+    public boolean searchBogieById(String[] bogieIds, String searchKey) {
+        // Handle empty or null arrays
+        if (bogieIds == null || bogieIds.length == 0) {
+            return false;
+        }
+
+        // Ensure data is sorted (Requirement: Unsorted Input Handling)
+        Arrays.sort(bogieIds);
+
+        int low = 0;
+        int high = bogieIds.length - 1;
+
+        while (low <= high) {
+            // Calculate middle index
+            int mid = low + (high - low) / 2;
+
+            // Compare key with middle element using lexicographical ordering
+            int comparison = searchKey.compareTo(bogieIds[mid]);
+
+            if (comparison == 0) {
+                return true; // Match Found
+            } else if (comparison > 0) {
+                low = mid + 1; // Discard left half
+            } else {
+                high = mid - 1; // Discard right half
+            }
+        }
+
+        return false; // Not Found
+    }
+}import static org.junit.Assert.*;
+        import org.junit.Test;
+
+public class BogieSearchTest {
+
+    private final RailwaySystem railwaySystem = new RailwaySystem();
+
+    @Test
+    public void testBinarySearch_BogieFound() {
+        String[] bogies = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+        assertTrue("Should find existing Bogie ID BG309",
+                railwaySystem.searchBogieById(bogies, "BG309"));
+    }
+
+    @Test
+    public void testBinarySearch_BogieNotFound() {
+        String[] bogies = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+        assertFalse("Should not find non-existent Bogie ID BG999",
+                railwaySystem.searchBogieById(bogies, "BG999"));
+    }
+
+    @Test
+    public void testBinarySearch_FirstElementMatch() {
+        String[] bogies = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+        assertTrue("Should detect match at the first index",
+                railwaySystem.searchBogieById(bogies, "BG101"));
+    }
+
+    @Test
+    public void testBinarySearch_LastElementMatch() {
+        String[] bogies = {"BG101", "BG205", "BG309", "BG412", "BG550"};
+        assertTrue("Should detect match at the last index",
+                railwaySystem.searchBogieById(bogies, "BG550"));
+    }
+
+    @Test
+    public void testBinarySearch_SingleElementArray() {
+        String[] bogies = {"BG101"};
+        assertTrue("Should work with single-element array",
+                railwaySystem.searchBogieById(bogies, "BG101"));
+    }
+
+    @Test
+    public void testBinarySearch_EmptyArray() {
+        String[] bogies = {};
+        assertFalse("Should return false for empty array",
+                railwaySystem.searchBogieById(bogies, "BG101"));
+    }
+
+    @Test
+    public void testBinarySearch_UnsortedInputHandled() {
+        // Data is intentionally unsorted
+        String[] bogies = {"BG309", "BG101", "BG550", "BG205", "BG412"};
+        assertTrue("Should sort data and then find BG205",
+                railwaySystem.searchBogieById(bogies, "BG205"));
+    }
 }
