@@ -287,4 +287,68 @@ public class TrainConsistManagementApp {
             System.out.println("Train is NOT SAFE for transport!");
         }
     }
+}import java.util.ArrayList;
+import java.util.List;
+import java.util.stream.Collectors;
+
+class Bogie {
+    String name;
+    int capacity;
+
+    public Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    @Override
+    public String toString() {
+        return name + " -> " + capacity;
+    }
+}
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Create dataset of bogies
+        List<Bogie> bogies = new ArrayList<>();
+
+        for (int i = 1; i <= 100000; i++) {
+            bogies.add(new Bogie("Sleeper-" + i, (i % 100) + 20));
+        }
+
+        // ---------------- LOOP APPROACH ----------------
+        long startLoop = System.nanoTime();
+
+        List<Bogie> loopFiltered = new ArrayList<>();
+        for (Bogie b : bogies) {
+            if (b.capacity > 60) {
+                loopFiltered.add(b);
+            }
+        }
+
+        long endLoop = System.nanoTime();
+        long loopTime = endLoop - startLoop;
+
+        // ---------------- STREAM APPROACH ----------------
+        long startStream = System.nanoTime();
+
+        List<Bogie> streamFiltered = bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
+
+        long endStream = System.nanoTime();
+        long streamTime = endStream - startStream;
+
+        // ---------------- OUTPUT ----------------
+        System.out.println("Loop Result Size: " + loopFiltered.size());
+        System.out.println("Stream Result Size: " + streamFiltered.size());
+
+        System.out.println("\nExecution Time Comparison:");
+        System.out.println("Loop Time   : " + loopTime + " ns");
+        System.out.println("Stream Time : " + streamTime + " ns");
+
+        System.out.println("\nResults Match: " +
+                (loopFiltered.size() == streamFiltered.size()));
+    }
 }
