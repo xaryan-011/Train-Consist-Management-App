@@ -111,4 +111,26 @@ public class TrainConsistManagementApp {
         System.out.println("\nFinal Train Consist:");
         System.out.println(passengerBogies);
     }
+}import java.util.HashSet;
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Create HashSet for bogie IDs (ensures uniqueness)
+        HashSet<String> bogieIds = new HashSet<>();
+
+        // Add bogie IDs (including duplicates intentionally)
+        bogieIds.add("BG101");
+        bogieIds.add("BG102");
+        bogieIds.add("BG103");
+        bogieIds.add("BG101"); // duplicate
+        bogieIds.add("BG102"); // duplicate
+        bogieIds.add("BG104");
+
+        // Display final set of unique bogie IDs
+        System.out.println("Unique Bogie IDs in Train Consist:");
+        System.out.println(bogieIds);
+    }
 }
+
