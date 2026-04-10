@@ -75,3 +75,40 @@ public class Train_Management {
         train.displaySummary();
     }
 }
+import java.util.ArrayList;
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Create ArrayList for passenger bogies
+        ArrayList<String> passengerBogies = new ArrayList<>();
+
+        // Add bogies
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
+
+        // Display bogies after insertion
+        System.out.println("Passenger Bogies after addition:");
+        System.out.println(passengerBogies);
+
+        // Remove one bogie (AC Chair)
+        passengerBogies.remove("AC Chair");
+
+        // Display bogies after removal
+        System.out.println("\nPassenger Bogies after removal of AC Chair:");
+        System.out.println(passengerBogies);
+
+        // Check existence of Sleeper bogie
+        if (passengerBogies.contains("Sleeper")) {
+            System.out.println("\nSleeper bogie exists in the train consist.");
+        } else {
+            System.out.println("\nSleeper bogie does NOT exist in the train consist.");
+        }
+
+        // Final state of list
+        System.out.println("\nFinal Train Consist:");
+        System.out.println(passengerBogies);
+    }
+}
