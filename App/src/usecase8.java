@@ -351,4 +351,53 @@ public class TrainConsistManagementApp {
         System.out.println("\nResults Match: " +
                 (loopFiltered.size() == streamFiltered.size()));
     }
+}class InvalidCapacityException extends Exception {
+    public InvalidCapacityException(String message) {
+        super(message);
+    }
+}
+
+class PassengerBogie {
+    String name;
+    int capacity;
+
+    // Constructor with validation
+    public PassengerBogie(String name, int capacity) throws InvalidCapacityException {
+        if (capacity <= 0) {
+            throw new InvalidCapacityException("Capacity must be greater than zero");
+        }
+        this.name = name;
+        this.capacity = capacity;
+    }
+
+    @Override
+    public String toString() {
+        return name + " -> " + capacity + " seats";
+    }
+}
+
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        try {
+            // Valid bogies
+            PassengerBogie b1 = new PassengerBogie("Sleeper", 72);
+            PassengerBogie b2 = new PassengerBogie("AC Chair", 48);
+
+            System.out.println("Valid Bogies Created:");
+            System.out.println(b1);
+            System.out.println(b2);
+
+            // Invalid bogies (will throw exception)
+            PassengerBogie b3 = new PassengerBogie("First Class", 0);
+            System.out.println(b3);
+
+        } catch (InvalidCapacityException e) {
+            System.out.println("Exception Occurred: " + e.getMessage());
+        }
+
+        // Program continues safely
+        System.out.println("\nSystem continues execution...");
+    }
 }
