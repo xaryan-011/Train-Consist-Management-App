@@ -193,4 +193,26 @@ public class TrainConsistManagementApp {
         System.out.println(trainFormation);
     }
 }
+import java.util.HashMap;
+import java.util.Map;
 
+public class TrainConsistManagementApp {
+
+    public static void main(String[] args) {
+
+        // Create HashMap to store bogie-capacity mapping
+        HashMap<String, Integer> bogieCapacityMap = new HashMap<>();
+
+        // Insert bogie capacity data
+        bogieCapacityMap.put("Sleeper", 72);
+        bogieCapacityMap.put("AC Chair", 48);
+        bogieCapacityMap.put("First Class", 24);
+
+        // Display bogie-capacity details using entrySet()
+        System.out.println("Bogie Capacity Details:");
+
+        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue() + " seats");
+        }
+    }
+}
